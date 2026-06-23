@@ -72,4 +72,22 @@ class ChargesControllerTest {
 
         assertEquals(400, resp.getStatusCode().value());
     }
+
+    @Test
+    void retrieveChargeById() {
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.add("charge-id", "123");
+
+        ResponseEntity<String> resp = rest.exchange(
+                url("/charges"),
+                HttpMethod.GET,
+                new HttpEntity<>(null, headers),
+                String.class);
+
+        assertEquals(200, resp.getStatusCode().value());
+        assertNotNull(resp.getBody());
+        assertTrue(resp.getBody().contains("\"id\":\"ch_"));
+    }
 }

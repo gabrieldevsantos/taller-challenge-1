@@ -9,8 +9,13 @@ import java.util.List;
 @RestController
 public class ChargesController {
 
-    @Autowired private ChargesService service;
-    @Autowired private ChargeStore store;
+    private final ChargesService service;
+    private final ChargeStore store;
+
+    public ChargesController(ChargesService service, ChargeStore store) {
+        this.service = service;
+        this.store = store;
+    }
 
     @PostMapping("/charges")
     public ResponseEntity<Charge> createCharge(@RequestBody ChargeRequest req) {
@@ -22,15 +27,15 @@ public class ChargesController {
         return ResponseEntity.status(201).body(charge);
     }
 
-    @GetMapping("/charges/{id}")
-    public ResponseEntity<Charge> getCharge(@PathVariable String id) {
+    @GetMapping("/charges")
+    public ResponseEntity<Charge> getCharge(@RequestHeader("charge-id") @NotNull String id) {
         Charge c = store.findById(id);
         return c == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(c);
     }
 
     @GetMapping("/customers/search")
-    public List<Charge> searchCustomers(@RequestParam String email) {
+    public ResponseEntity<List<Charge>> searchCustomers(@RequestParam String email) {
         // Quick lookup by email for the support team
-        return store.findByEmail(email);
+        return ResponseEntity.ok(store.findByEmail(email));
     }
 }

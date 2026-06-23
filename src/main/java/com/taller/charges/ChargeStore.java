@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Logger;
 
 @Component
@@ -13,9 +15,9 @@ public class ChargeStore {
 
     private static final Logger log = Logger.getLogger(ChargeStore.class.getName());
 
-    private final Map<String, Charge> byKey = new HashMap<>();
-    private final Map<String, Charge> byId  = new HashMap<>();
-    private final List<Charge> all = new ArrayList<>();
+    private final Map<String, Charge> byKey = new ConcurrentHashMap<>();
+    private final Map<String, Charge> byId  = new ConcurrentHashMap<>();
+    private final List<Charge> all = new CopyOnWriteArrayList<>();
 
     public Charge findByKey(String key) {
         return byKey.get(key);
